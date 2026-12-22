@@ -1,0 +1,10 @@
+# Secrets
+config.php
+.env
+
+# Logs, editor and system files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

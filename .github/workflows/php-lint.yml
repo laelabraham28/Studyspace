@@ -1,0 +1,23 @@
+name: PHP Syntax Check
+
+on: [push, pull_request]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the code
+        uses: actions/checkout@v5
+
+      - name: Install PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Check every PHP file
+        run: |
+          status=0
+          for file in $(find . -name "*.php"); do
+            php -l "$file" || status=1
+          done
+          exit $status
